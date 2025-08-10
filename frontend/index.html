@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Assessoramento Escolar</title>
+    <title>Sistema de Assessoramento SRE Gurupi</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body style="background-color: #f0f8ff;">
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container-fluid">
-            <span class="navbar-brand">Sistema de Assessoramento Escolar</span>
+            <span class="navbar-brand">SISTEMA DE ASSESSORAMENTO
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="index.html">FORMULÁRIO</a>
                 <a class="nav-link" href="admin.html">ADMINISTRAÇÃO</a>
@@ -31,7 +31,11 @@
         <div class="card">
             <div class="card-body">
                 <h3 class="text-center" style="font-family: 'Segoe UI', 'Arial', sans-serif; color: #1976d2; font-weight: 700; letter-spacing: 1px; text-shadow: 0 2px 8px #b3d1f7; border-bottom: 2px solid #1976d2; padding-bottom: 10px; margin-bottom: 30px;">Questionário de Acompanhamento</h3>
-                <form id="formulario">
+                <form id="formulario" name="assessoramento" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="assessoramento" />
+                    <div class="d-none">
+                        <input name="bot-field" />
+                    </div>
                     <div class="row mb-3">
                         <div class="col">
                             <label class="form-label">Município *</label>
@@ -58,94 +62,11 @@
                         </div>
                         <div class="col">
                             <label class="form-label">Unidade Escolar *</label>
-                            <select class="form-select" name="escola" required>
-                                <option value="">Selecione a unidade escolar</option>
-                                <option>COLEGIO ESTADUAL ANITA CASSIMIRO MORENO</option>
-                                <option>ESCOLA ESTADUAL NOSSA SENHORA DO CARMO</option>
-                                <option>ASSOCIACAO DE APOIO A ESCOLA ESPECIAL AMOR FRATERNAL</option>
-                                <option>COLEGIO MILITAR DO ESTADO DO TOCANTINS - ADJULIO BALTHAZAR</option>
-                                <option>COLEGIO ESTADUAL DE ALVORADA</option>
-                                <option>ESCOLA ESTADUAL ANA MARIA DE JESUS</option>
-                                <option>ASSOCIACAO DE APOIO A ESCOLA ESPECIAL RAIO DE LUZ</option>
-                                <option>COLEGIO JEAN PIAGET</option>
-                                <option>COLEGIO ESTADUAL JOAO TAVARES MARTINS</option>
-                                <option>ESCOLA ESTADUAL SALVADOR CAETANO</option>
-                                <option>ASSOCIACAO DE APOIO A ESCOLA ESPECIAL ABELHINHA EM BUSCA DO</option>
-                                <option>COLEGIO ESTADUAL TARSO DUTRA</option>
-                                <option>ESCOLA ESTADUAL OLAVO BILAC</option>
-                                <option>COLEGIO ESTADUAL ELSEBAO LIMA</option>
-                                <option>COL EST ALAIR SENA CONCEICAO</option>
-                                <option>COLEGIO ESTADUAL CANDIDO FIGUEIRA</option>
-                                <option>COLEGIO ESTADUAL BENEDITO PEREIRA BANDEIRA</option>
-                                <option>COLEGIO ESTADUAL TIRADENTES</option>
-                                <option>ESCOLA ESTADUAL GERCINA BORGES TEIXEIRA</option>
-                                <option>ESCOLA INDIGENA SANAWE</option>
-                                <option>ESCOLA INDIGENA TEMANARE</option>
-                                <option>ESCOLA INDIGENA TAINA</option>
-                                <option>ESCOLA INDIGENA WAHURI</option>
-                                <option>ESCOLA INDIGENA IJANARI</option>
-                                <option>ESCOLA INDIGENA TXUIRI-HINA</option>
-                                <option>ESCOLA INDIGENA WATAKURI</option>
-                                <option>COLEGIO DR DANTE PAZZANESE</option>
-                                <option>APAE - ESCOLA ESPECIAL ANJO DA GUARDA</option>
-                                <option>COOPERATIVA DE TRABALHO EDUCACIONAL DE FORMOSO DO ARAGUAIA -</option>
-                                <option>CENTRO DE ENSINO MEDIO ARY RIBEIRO VALADAO FILHO</option>
-                                <option>CENTRO DE ENSINO MEDIO DE GURUPI</option>
-                                <option>COLEGIO ESTADUAL GIRASSOL DE TEMPO INTEGRAL JOSE SEABRA LEMOS</option>
-                                <option>ESCOLA ESTADUAL DR JOAQUIM PEREIRA DA COSTA</option>
-                                <option>COLEGIO ESTADUAL POSITIVO DE GURUPI</option>
-                                <option>ESCOLA ESTADUAL PRESBITERIANA ARAGUAIA</option>
-                                <option>CENTRO DE ENSINO MEDIO BOM JESUS</option>
-                                <option>ESCOLA ESTADUAL VALDIR LINS</option>
-                                <option>ESCOLA ESTADUAL HERCILIA CARVALHO DA SILVA</option>
-                                <option>COLEGIO MILITAR DO ESTADO DO TOCANTINS PRESIDENTE COSTA E SILVA</option>
-                                <option>ESCOLA ESTADUAL RUI BARBOSA</option>
-                                <option>ESCOLA ESTADUAL VILA GUARACY</option>
-                                <option>ESCOLA ESTADUAL FE E ALEGRIA PAROQUIAL BERNARDO SAYAO</option>
-                                <option>ESCOLA ESTADUAL PRESBITERIANA EDUCACIONAL</option>
-                                <option>ESCOLA ESTADUAL PASSO A PASSO</option>
-                                <option>EDUCANDARIO EVANGELICO EBENEZER</option>
-                                <option>CRECHE ESPIRITA PRE - ESCOLA MARIA MADALENA</option>
-                                <option>INSTITUICAO BENEFICENTE IRMA DULCE</option>
-                                <option>ASSOCIACAO BERÇARIO ESPIRITA MARIA DE NAZARE</option>
-                                <option>INSTITUTO EVANGELICO EDUCACIONAL OS PEQUENINOS DE JESUS</option>
-                                <option>ASSOCIACAO DE APOIO A ESCOLA ESPECIAL SAO FRANCISCO DE ASSIS</option>
-                                <option>COLEGIO BERNARDO SAYAO DE GURUPI</option>
-                                <option>CENTRO EDUCACIONAL DE GURUPI</option>
-                                <option>COLEGIO ADVENTISTA DE GURUPI</option>
-                                <option>ESCOLA SAGRADO CORACAO DE MARIA</option>
-                                <option>EV EDUCACIONAL LTDA</option>
-                                <option>CENTRO EDUCACIONAL GOTINHAS DO SABER LTDA ME</option>
-                                <option>CET-SESI CENTRO DE ENS TRAB-SERV SOCIAL DA IND</option>
-                                <option>ESCOLINHA SITIO DO PICA PAU AMARELO</option>
-                                <option>ESCOLA INFANTIL CANTINHO FELIZ</option>
-                                <option>SESC ESCOLA</option>
-                                <option>SERVICO NACIONAL DE APRENDIZAGEM COMERCIAL - UNIDADE OPERATIVA</option>
-                                <option>SENAI-SERVICO NACIONAL DE APRENDIZAGEM INDUSTRIAL</option>
-                                <option>ESCOLA GENIUS</option>
-                                <option>SESC-LER - SERVICO SOCIAL DO COMERCIO</option>
-                                <option>INSTITUTO EDUCACIONAL PASSO A PASSO</option>
-                                <option>CENTRO EDUCACIONAL PINGO DE GENTE</option>
-                                <option>COLEGIO ESTADUAL ADELAIDE FRANCISCO SOARES</option>
-                                <option>ESCOLA INDIGENA TEWADURE</option>
-                                <option>COLEGIO MILITAR DO ESTADO DO TOCANTINS - PROFESSORA MARIA</option>
-                                <option>COLEGIO ESTADUAL PROFESSORA ONEIDES ROSA DE MOURA</option>
-                                <option>ESC DE TEC ART NOSSA SRA AUXILIADORA</option>
-                                <option>COLEGIO ESTADUAL DOM ALANO</option>
-                                <option>ESC EST TANCREDO DE ALMEIDA NEVES</option>
-                                <option>COLEGIO ESTADUAL NOSSA SENHORA APARECIDA</option>
-                                <option>ESCOLA ESTADUAL PADRE JOSE DE ANCHIETA</option>
-                                <option>ESCOLA INDIGENA IJAWALA</option>
-                                <option>ESCOLA INDIGENA BARRA DO RIO VERDE</option>
-                                <option>ESC EST RETIRO</option>
-                                <option>COLEGIO ESTADUAL PORTO DO RIO MARANHAO</option>
-                                <option>COLEGIO ESTADUAL FAMILIA AGRICOLA JOSE PORFIRIO DE SOUZA</option>
-                                <option>COLEGIO AGRICOLA DOM BOSCO</option>
-                                <option>COL DE TECELAGEM ART NSA SENHORA AUXILIADORA</option>
-                                <option>COLEGIO ESTADUAL REGINA SIQUEIRA CAMPOS</option>
-                                <option>COLEGIO ESTADUAL OLAVO BILAC</option>
-                                <option>COLEGIO ESTADUAL DE TALISMA</option>
-                            </select>
+                            <div class="search-container">
+                                <input type="text" class="form-control" id="escolaSearch" placeholder="Digite para buscar a escola..." autocomplete="off" required>
+                                <input type="hidden" name="escola" id="escolaHidden" required>
+                                <div class="search-results" id="searchResults"></div>
+                            </div>
                         </div>
                         <div class="col">
                             <label class="form-label">Data da Visita</label>
@@ -162,24 +83,192 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" style="font-size:1.15rem; color:#1565c0; font-weight:700;">Equipe Entrevistada</label><br>
-                        <div class="equipe-checkboxes">
-                          <div class="form-check form-check-inline equipe-check">
-                              <input class="form-check-input" type="checkbox" name="equipe" value="Equipe Diretiva" id="equipeDiretiva">
+                        <div class="equipe-checkboxes flex-column" style="display: flex; gap: 0;">
+                          <div class="form-check equipe-check">
+                              <input class="form-check-input" type="checkbox" name="equipe[]" value="Equipe Diretiva" id="equipeDiretiva">
                               <label class="form-check-label" for="equipeDiretiva">Equipe Diretiva</label>
                           </div>
-                          <div class="form-check form-check-inline equipe-check">
-                              <input class="form-check-input" type="checkbox" name="equipe" value="Coordenação de Área" id="coordenacaoArea">
+                          <div class="form-check equipe-check">
+                              <input class="form-check-input" type="checkbox" name="equipe[]" value="Coordenação de Área" id="coordenacaoArea">
                               <label class="form-check-label" for="coordenacaoArea">Coordenação de Área</label>
                           </div>
-                          <div class="form-check form-check-inline equipe-check">
-                              <input class="form-check-input" type="checkbox" name="equipe" value="Professores" id="professores">
+                          <div class="form-check equipe-check">
+                              <input class="form-check-input" type="checkbox" name="equipe[]" value="Professores" id="professores">
                               <label class="form-check-label" for="professores">Professores</label>
                           </div>
                         </div>
                     </div>
+                    <div class="mb-3 mt-2">
+                      <label class="form-label" for="participantes">Nome de Participantes</label>
+                      <input type="text" class="form-control" name="participantes" id="participantes" placeholder="Digite os nomes dos participantes">
+                    </div>
 
                     <!-- Perguntas -->
-                    <div id="perguntas"></div>
+                    <div class="mb-3">
+                      <label class="form-label">1. A Coordenação de Área e os professores acessam regularmente a plataforma Aprova Brasil?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta1" value="Sim, com análise frequente dos dados e ações planejadas." required>
+                        <label class="form-check-label">Sim, com análise frequente dos dados e ações planejadas.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta1" value="Acessam eventualmente, mas sem uso pedagógico contínuo.">
+                        <label class="form-check-label">Acessam eventualmente, mas sem uso pedagógico contínuo.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta1" value="Não acessam regularmente a plataforma.">
+                        <label class="form-check-label">Não acessam regularmente a plataforma.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">2. Os materiais estruturados de Língua Portuguesa estão sendo utilizados nas aulas?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta2" value="Sim, são incorporados aos planejamentos e práticas em sala." required>
+                        <label class="form-check-label">Sim, são incorporados aos planejamentos e práticas em sala.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta2" value="São utilizados pontualmente.">
+                        <label class="form-check-label">São utilizados pontualmente.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta2" value="Ainda não estão sendo utilizados.">
+                        <label class="form-check-label">Ainda não estão sendo utilizados.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">3. Os planejamentos da área de Linguagens estão considerando os dados do CAEd?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta3" value="Sim, há uso claro dos resultados para orientar intervenções." required>
+                        <label class="form-check-label">Sim, há uso claro dos resultados para orientar intervenções.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta3" value="Há apenas referências genéricas aos dados.">
+                        <label class="form-check-label">Há apenas referências genéricas aos dados.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta3" value="Os dados ainda não foram integrados ao planejamento.">
+                        <label class="form-check-label">Os dados ainda não foram integrados ao planejamento.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">4. A Coordenação de Área promove momentos de estudo com base na leitura dos dados do CAEd e Aprova Brasil?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta4" value="Sim, com encontros sistemáticos e colaborativos." required>
+                        <label class="form-check-label">Sim, com encontros sistemáticos e colaborativos.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta4" value="De forma esporádica, sem foco constante.">
+                        <label class="form-check-label">De forma esporádica, sem foco constante.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta4" value="Não há encontros voltados à análise dos dados.">
+                        <label class="form-check-label">Não há encontros voltados à análise dos dados.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">5. Os professores de Língua Portuguesa compreendem os descritores do SAEB e sua relação com as habilidades do CAEd?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta5" value="Sim, aplicam esse conhecimento em sala de aula." required>
+                        <label class="form-check-label">Sim, aplicam esse conhecimento em sala de aula.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta5" value="Conhecem, mas ainda têm dificuldade de aplicação.">
+                        <label class="form-check-label">Conhecem, mas ainda têm dificuldade de aplicação.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta5" value="Demonstram desconhecimento ou pouco domínio do tema.">
+                        <label class="form-check-label">Demonstram desconhecimento ou pouco domínio do tema.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">6. A área de Linguagens elaborou ou participa de plano de intervenção com base nos resultados do CAEd?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta6" value="Sim, com ações específicas e metas definidas." required>
+                        <label class="form-check-label">Sim, com ações específicas e metas definidas.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta6" value="Está em construção.">
+                        <label class="form-check-label">Está em construção.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta6" value="Ainda não foi elaborado.">
+                        <label class="form-check-label">Ainda não foi elaborado.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">7. As devolutivas dos resultados diagnósticos são compartilhadas com os estudantes nas aulas de Língua Portuguesa?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta7" value="Sim, com discussão dos resultados e das metas." required>
+                        <label class="form-check-label">Sim, com discussão dos resultados e das metas.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta7" value="Ocorre de forma pontual.">
+                        <label class="form-check-label">Ocorre de forma pontual.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta7" value="Ainda não há devolutivas para os alunos.">
+                        <label class="form-check-label">Ainda não há devolutivas para os alunos.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">8. A área de Linguagens definiu metas específicas de aprendizagem baseadas nos indicadores do CAEd?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta8" value="Sim, com acompanhamento sistemático." required>
+                        <label class="form-check-label">Sim, com acompanhamento sistemático.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta8" value="Existem metas, mas sem acompanhamento efetivo.">
+                        <label class="form-check-label">Existem metas, mas sem acompanhamento efetivo.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta8" value="Não há definição de metas específicas.">
+                        <label class="form-check-label">Não há definição de metas específicas.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">9. A Coordenação de Área e os professores conhecem as habilidades prioritárias para recomposição?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta9" value="Sim, e utilizam como base para planejamento e intervenção." required>
+                        <label class="form-check-label">Sim, e utilizam como base para planejamento e intervenção.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta9" value="Conhecem parcialmente, sem uso sistemático.">
+                        <label class="form-check-label">Conhecem parcialmente, sem uso sistemático.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta9" value="Ainda não conhecem ou não utilizam.">
+                        <label class="form-check-label">Ainda não conhecem ou não utilizam.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">10. Já foi realizada formação ou oficina interna voltada ao uso da plataforma Aprova Brasil e leitura dos dados do CAEd na área de Linguagens?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta10" value="Sim, com boa adesão dos professores." required>
+                        <label class="form-check-label">Sim, com boa adesão dos professores.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta10" value="Foi realizada de forma pontual, com participação parcial.">
+                        <label class="form-check-label">Foi realizada de forma pontual, com participação parcial.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta10" value="Ainda não houve formação sobre o tema.">
+                        <label class="form-check-label">Ainda não houve formação sobre o tema.</label>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">11. A escola estabeleceu uma rotina pedagógica específica para o acompanhamento das turmas focais (5º ano, 9º ano e 3ª série do Ensino Médio), considerando frequência, engajamento e preparação para o SAEB?</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta11" value="Sim, com cronograma definido, acompanhamento sistemático da frequência, monitoramento do engajamento dos alunos e ações pedagógicas alinhadas aos descritores da avaliação." required>
+                        <label class="form-check-label">Sim, com cronograma definido, acompanhamento sistemático da frequência, monitoramento do engajamento dos alunos e ações pedagógicas alinhadas aos descritores da avaliação.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta11" value="Há ações pontuais voltadas às turmas focais, com algum controle de frequência e engajamento, mas sem uma rotina estruturada e contínua.">
+                        <label class="form-check-label">Há ações pontuais voltadas às turmas focais, com algum controle de frequência e engajamento, mas sem uma rotina estruturada e contínua.</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="pergunta11" value="Ainda não há uma rotina estabelecida para acompanhamento pedagógico, de frequência ou engajamento específico dessas turmas.">
+                        <label class="form-check-label">Ainda não há uma rotina estabelecida para acompanhamento pedagógico, de frequência ou engajamento específico dessas turmas.</label>
+                      </div>
+                    </div>
 
                     <div class="mb-3">
                         <label class="form-label">Observações do Técnico</label>
@@ -193,86 +282,191 @@
     </div>
 
     <script>
-        const perguntas = [
-            "1. A Coordenação de Área e os professores acessam regularmente a plataforma Aprova Brasil?",
-            "2. Os materiais estruturados de Língua Portuguesa estão sendo utilizados nas aulas?",
-            "3. Os planejamentos da área de Linguagens estão considerando os dados do CAEd?",
-            "4. A Coordenação de Área promove momentos de estudo com base na leitura dos dados do CAEd e Aprova Brasil?",
-            "5. Os professores de Língua Portuguesa compreendem os descritores do SAEB e sua relação com as habilidades do CAEd?",
-            "6. A área de Linguagens elaborou ou participa de plano de intervenção com base nos resultados do CAEd?",
-            "7. As devolutivas dos resultados diagnósticos são compartilhadas com os estudantes nas aulas de Língua Portuguesa?",
-            "8. A área de Linguagens definiu metas específicas de aprendizagem baseadas nos indicadores do CAEd?",
-            "9. A Coordenação de Área e os professores conhecem as habilidades prioritárias para recomposição?",
-            "10. Já foi realizada formação ou oficina interna voltada ao uso da plataforma Aprova Brasil e leitura dos dados do CAEd na área de Linguagens?"
-        ];
+    // Lista de escolas
+    const escolas = [
+        'COLEGIO ESTADUAL ANITA CASSIMIRO MORENO',
+        'COLÉGIO ESTADUAL ADELAIDE FRANCISCO SOARES',
+        'ESCOLA ESTADUAL NOSSA SENHORA DO CARMO',
+        'COLEGIO MILITAR DO ESTADO DO TOCANTINS - ADJULIO BALTHAZAR',
+        'COLEGIO ESTADUAL DE ALVORADA',
+        'ESCOLA ESTADUAL ANA MARIA DE JESUS',
+        'COLEGIO ESTADUAL JOAO TAVARES MARTINS',
+        'ESCOLA ESTADUAL SALVADOR CAETANO',
+        'COLEGIO ESTADUAL TARSO DUTRA',
+        'ESCOLA ESTADUAL OLAVO BILAC',
+        'COLEGIO ESTADUAL ELSEBAO LIMA',
+        'COL EST ALAIR SENA CONCEICAO',
+        'COLEGIO ESTADUAL CANDIDO FIGUEIRA',
+        'COLEGIO ESTADUAL BENEDITO PEREIRA BANDEIRA',
+        'COLEGIO ESTADUAL TIRADENTES',
+        'ESCOLA ESTADUAL GERCINA BORGES TEIXEIRA',
+        'ESCOLA INDIGENA SANAWE',
+        'ESCOLA INDIGENA TEMANARE',
+        'ESCOLA INDIGENA TAINA',
+        'ESCOLA INDIGENA WAHURI',
+        'ESCOLA INDIGENA IJANARI',
+        'ESCOLA INDIGENA TXUIRI-HINA',
+        'ESCOLA INDIGENA WATAKURI',
+        'CENTRO DE ENSINO MEDIO ARY RIBEIRO VALADAO FILHO',
+        'CENTRO DE ENSINO MEDIO DE GURUPI',
+        'COLEGIO ESTADUAL GIRASSOL DE TEMPO INTEGRAL JOSE SEABRA LEMOS',
+        'ESCOLA ESTADUAL DR JOAQUIM PEREIRA DA COSTA',
+        'COLEGIO ESTADUAL POSITIVO DE GURUPI',
+        'ESCOLA ESTADUAL PRESBITERIANA ARAGUAIA',
+        'CENTRO DE ENSINO MEDIO BOM JESUS',
+        'ESCOLA ESTADUAL VALDIR LINS',
+        'ESCOLA ESTADUAL HERCILIA CARVALHO DA SILVA',
+        'COLEGIO MILITAR DO ESTADO DO TOCANTINS PRESIDENTE COSTA E SILVA',
+        'ESCOLA ESTADUAL RUI BARBOSA',
+        'ESCOLA ESTADUAL VILA GUARACY',
+        'ESCOLA ESTADUAL FE E ALEGRIA PAROQUIAL BERNARDO SAYAO',
+        'ESCOLA ESTADUAL PRESBITERIANA EDUCACIONAL',
+        'ESCOLA ESTADUAL PASSO A PASSO',
+        'CENTRO DE ENSINO MÉDIO DE GURUPI',
+        'INSTITUTO EDUCACIONAL PASSO A PASSO',
+        'ESCOLA INDIGENA TEWADURE',
+        'COLEGIO MILITAR DO ESTADO DO TOCANTINS - PROFESSORA MARIA',
+        'COLEGIO ESTADUAL PROFESSORA ONEIDES ROSA DE MOURA',
+        'ESC DE TEC ART NOSSA SRA AUXILIADORA',
+        'COLEGIO ESTADUAL DOM ALANO',
+        'ESC EST TANCREDO DE ALMEIDA NEVES',
+        'COLEGIO ESTADUAL NOSSA SENHORA APARECIDA',
+        'ESCOLA ESTADUAL PADRE JOSE DE ANCHIETA',
+        'ESCOLA INDIGENA IJAWALA',
+        'ESCOLA INDIGENA BARRA DO RIO VERDE',
+        'ESC EST RETIRO',
+        'COLEGIO ESTADUAL PORTO DO RIO MARANHAO',
+        'COLEGIO ESTADUAL FAMILIA AGRICOLA JOSE PORFIRIO DE SOUZA',
+        'COLEGIO AGRICOLA DOM BOSCO',
+        'COL DE TECELAGEM ART NSA SENHORA AUXILIADORA',
+        'COLEGIO ESTADUAL REGINA SIQUEIRA CAMPOS',
+        'COLEGIO ESTADUAL OLAVO BILAC',
+        'COLEGIO ESTADUAL DE TALISMA'
+    ];
 
-        const opcoes = [
-            ["Sim, com análise frequente dos dados e ações planejadas.", "Acessam eventualmente, mas sem uso pedagógico contínuo.", "Não acessam regularmente a plataforma."],
-            ["Sim, são incorporados aos planejamentos e práticas em sala.", "São utilizados pontualmente.", "Ainda não estão sendo utilizados."],
-            ["Sim, há uso claro dos resultados para orientar intervenções.", "Há apenas referências genéricas aos dados.", "Os dados ainda não foram integrados ao planejamento."],
-            ["Sim, com encontros sistemáticos e colaborativos.", "De forma esporádica, sem foco constante.", "Não há encontros voltados à análise dos dados."],
-            ["Sim, aplicam esse conhecimento em sala de aula.", "Conhecem, mas ainda têm dificuldade de aplicação.", "Demonstram desconhecimento ou pouco domínio do tema."],
-            ["Sim, com ações específicas e metas definidas.", "Está em construção.", "Ainda não foi elaborado."],
-            ["Sim, com discussão dos resultados e das metas.", "Ocorre de forma pontual.", "Ainda não há devolutivas para os alunos."],
-            ["Sim, com acompanhamento sistemático.", "Existem metas, mas sem acompanhamento efetivo.", "Não há definição de metas específicas."],
-            ["Sim, e utilizam como base para planejamento e intervenção.", "Conhecem parcialmente, sem uso sistemático.", "Ainda não conhecem ou não utilizam."],
-            ["Sim, com boa adesão dos professores.", "Foi realizada de forma pontual, com participação parcial.", "Ainda não houve formação sobre o tema."]
-        ];
+    // Elementos do DOM
+    const escolaSearch = document.getElementById('escolaSearch');
+    const escolaHidden = document.getElementById('escolaHidden');
+    const searchResults = document.getElementById('searchResults');
+    let selectedIndex = -1;
 
-        const perguntasDiv = document.getElementById("perguntas");
-        perguntas.forEach((pergunta, i) => {
-            const grupo = document.createElement("div");
-            grupo.classList.add("mb-3");
-            grupo.innerHTML = `<label class="form-label">${pergunta}</label>`;
-            opcoes[i].forEach((opcao, j) => {
-                grupo.innerHTML += `
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="pergunta${i}" value="${opcao}" required>
-                        <label class="form-check-label">${opcao}</label>
-                    </div>`;
-            });
-            perguntasDiv.appendChild(grupo);
+    // Função para filtrar escolas
+    function filtrarEscolas(termo) {
+        if (!termo) return [];
+        return escolas.filter(escola => 
+            escola.toLowerCase().includes(termo.toLowerCase())
+        );
+    }
+
+    // Função para mostrar resultados
+    function mostrarResultados(resultados) {
+        searchResults.innerHTML = '';
+        
+        if (resultados.length === 0) {
+            searchResults.style.display = 'none';
+            return;
+        }
+
+        resultados.forEach((escola, index) => {
+            const item = document.createElement('div');
+            item.className = 'search-result-item';
+            item.textContent = escola;
+            item.addEventListener('click', () => selecionarEscola(escola));
+            searchResults.appendChild(item);
         });
-    </script>
 
-    <script>
-      document.getElementById('formulario').addEventListener('submit', async function(event) {
-        event.preventDefault();
+        searchResults.style.display = 'block';
+    }
+
+    // Função para selecionar escola
+    function selecionarEscola(escola) {
+        escolaSearch.value = escola;
+        escolaHidden.value = escola;
+        searchResults.style.display = 'none';
+        selectedIndex = -1;
+    }
+
+    // Event listener para digitação
+    escolaSearch.addEventListener('input', function() {
+        const termo = this.value;
+        const resultados = filtrarEscolas(termo);
+        mostrarResultados(resultados);
+        selectedIndex = -1;
+        
+        // Limpa o campo hidden se não há seleção
+        if (resultados.length === 0) {
+            escolaHidden.value = '';
+        }
+    });
+
+    // Event listener para teclas especiais
+    escolaSearch.addEventListener('keydown', function(e) {
+        const items = searchResults.querySelectorAll('.search-result-item');
+        
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+            atualizarSelecao(items);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, -1);
+            atualizarSelecao(items);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (selectedIndex >= 0 && items[selectedIndex]) {
+                selecionarEscola(items[selectedIndex].textContent);
+            }
+        } else if (e.key === 'Escape') {
+            searchResults.style.display = 'none';
+            selectedIndex = -1;
+        }
+    });
+
+    // Função para atualizar seleção visual
+    function atualizarSelecao(items) {
+        items.forEach((item, index) => {
+            item.classList.toggle('selected', index === selectedIndex);
+        });
+    }
+
+    // Fechar resultados ao clicar fora
+    document.addEventListener('click', function(e) {
+        if (!escolaSearch.contains(e.target) && !searchResults.contains(e.target)) {
+            searchResults.style.display = 'none';
+            selectedIndex = -1;
+        }
+    });
+
+    // Validação do formulário
+    document.getElementById('formulario').addEventListener('submit', function(event) {
+        // Verifica se uma escola foi selecionada
+        if (!escolaHidden.value) {
+            event.preventDefault();
+            alert('Por favor, selecione uma escola da lista.');
+            escolaSearch.focus();
+            return;
+        }
+
+        // Permite o envio para Netlify, mas também salva localmente
         const form = event.target;
-        const municipio = form.municipio.value;
-        const escola = form.escola.value;
-        const data = form.data.value;
-        const tecnico = form.tecnico.value;
-        const observacoes = form.observacoes.value;
-        const equipe = Array.from(form.querySelectorAll('input[name="equipe"]:checked')).map(cb => cb.value).join(', ');
-        const perguntas = {};
-        for (let i = 0; i < 10; i++) {
-          const p = form.querySelector(`input[name='pergunta${i}']:checked`);
-          perguntas[`pergunta${i}`] = p ? p.value : '';
-        }
-        const registro = {
-          municipio,
-          escola,
-          data,
-          tecnico,
-          equipe,
-          ...perguntas,
-          observacoes
-        };
-        try {
-          // Troque a URL abaixo pela do seu backend no Render
-          await fetch('https://backend-escolar.onrender.com/debug', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(registro)
-          });
-          alert('Assessoramento salvo com sucesso!');
-          form.reset();
-          window.scrollTo(0,0);
-        } catch (err) {
-          alert('Erro ao salvar: ' + err.message);
-        }
-      });
+        // Coleta todos os dados do formulário
+        const data = {};
+        Array.from(form.elements).forEach(el => {
+            if (!el.name || el.type === 'submit' || el.type === 'button') return;
+            if (el.type === 'checkbox') {
+                if (!data[el.name]) data[el.name] = [];
+                if (el.checked) data[el.name].push(el.value);
+            } else if (el.type === 'radio') {
+                if (el.checked) data[el.name] = el.value;
+            } else {
+                data[el.name] = el.value;
+            }
+        });
+        // Recupera registros anteriores
+        let registros = JSON.parse(localStorage.getItem('assessoramento_registros') || '[]');
+        registros.push(data);
+        localStorage.setItem('assessoramento_registros', JSON.stringify(registros));
+    });
     </script>
 
     <style>
@@ -334,6 +528,151 @@
         display: flex;
         gap: 18px;
       }
+      /* Estilos para o campo de busca de escolas */
+      .search-container {
+        position: relative;
+      }
+      
+      .search-results {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #ddd;
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        display: none;
+      }
+      
+      .search-result-item {
+        padding: 10px 15px;
+        cursor: pointer;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 0.95rem;
+        transition: background-color 0.2s;
+      }
+      
+      .search-result-item:hover {
+        background-color: #f8f9fa;
+      }
+      
+      .search-result-item:last-child {
+        border-bottom: none;
+      }
+      
+      .search-result-item.selected {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        font-weight: 600;
+      }
+      
+      .search-results::-webkit-scrollbar {
+        width: 6px;
+      }
+      
+      .search-results::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+      }
+      
+      .search-results::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+      }
+      
+      .search-results::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+      
+      @media (max-width: 768px) {
+        .container, .card-body {
+          padding-left: 8px !important;
+          padding-right: 8px !important;
+        }
+        .row.mb-3 > .col {
+          margin-bottom: 12px;
+          width: 100%;
+          display: block;
+        }
+        .equipe-checkboxes {
+          flex-direction: column !important;
+          gap: 0 !important;
+          margin-left: 0;
+        }
+        .form-select, .form-control {
+          width: 100% !important;
+          min-width: 0;
+        }
+        h3, h5 {
+          font-size: 1.2rem !important;
+        }
+        .btn-primary {
+          width: 100%;
+          margin-top: 10px;
+        }
+        .search-results {
+          max-height: 150px;
+        }
+      }
     </style>
+    <script type="module">
+      // Importação do Firebase SDK
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+      import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+    
+      // Configuração do seu Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyDwTr9t3-iGb-AyASZwLraZEHOqkM-vZdw",
+        authDomain: "sistema-assessoramento.firebaseapp.com",
+        projectId: "sistema-assessoramento",
+        storageBucket: "sistema-assessoramento.appspot.com",
+        messagingSenderId: "957569712558",
+        appId: "1:957569712558:web:8aacc5bf4a87a839c8c83f"
+      };
+    
+      // Inicializa Firebase e Firestore
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+    
+      // Envia dados do formulário para o Firestore
+      document.getElementById("formulario").addEventListener("submit", async function (e) {
+        e.preventDefault();
+    
+        const dados = {
+          municipio: document.querySelector('[name="municipio"]').value,
+          escola: document.getElementById('escolaHidden').value,
+          data: document.querySelector('[name="data"]').value,
+          tecnico: document.querySelector('[name="tecnico"]').value,
+          equipe: [...document.querySelectorAll('[name="equipe[]"]:checked')].map(e => e.value),
+          participantes: document.querySelector('[name="participantes"]').value,
+          pergunta1: document.querySelector('[name="pergunta1"]:checked')?.value || '',
+          pergunta2: document.querySelector('[name="pergunta2"]:checked')?.value || '',
+          pergunta3: document.querySelector('[name="pergunta3"]:checked')?.value || '',
+          pergunta4: document.querySelector('[name="pergunta4"]:checked')?.value || '',
+          pergunta5: document.querySelector('[name="pergunta5"]:checked')?.value || '',
+          pergunta6: document.querySelector('[name="pergunta6"]:checked')?.value || '',
+          pergunta7: document.querySelector('[name="pergunta7"]:checked')?.value || '',
+          pergunta8: document.querySelector('[name="pergunta8"]:checked')?.value || '',
+          pergunta9: document.querySelector('[name="pergunta9"]:checked')?.value || '',
+          pergunta10: document.querySelector('[name="pergunta10"]:checked')?.value || '',
+          pergunta11: document.querySelector('[name="pergunta11"]:checked')?.value || '',
+          observacoes: document.querySelector('[name="observacoes"]').value
+        };
+    
+        try {
+          await addDoc(collection(db, "assessoramentos"), dados);
+          alert("Dados enviados com sucesso!");
+        } catch (error) {
+          console.error("Erro ao salvar no Firebase:", error);
+          alert("Erro ao enviar os dados.");
+        }
+      });
+    </script>
+    
 </body>
 </html>

@@ -5,6 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Painel de Administração</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+      /* Estilos para os gráficos */
+      .graficos-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 15px;
+        padding: 20px;
+      }
+      
+      .grafico-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+      
+      .grafico-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      }
+      
+      .grafico-card .card-title {
+        color: #1976d2;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+      
+      .grafico-canvas {
+        max-height: 300px !important;
+        min-height: 250px;
+      }
+      
+      @media (max-width: 768px) {
+        .container, .card-body {
+          padding-left: 8px !important;
+          padding-right: 8px !important;
+        }
+        .table-responsive {
+          overflow-x: auto;
+        }
+        table {
+          font-size: 0.92rem;
+        }
+        h2, h3 {
+          font-size: 1.2rem !important;
+        }
+        .btn, .btn-primary, .btn-success {
+          width: 100%;
+          margin-top: 10px;
+        }
+        .card {
+          margin-bottom: 12px;
+        }
+        .grafico-canvas {
+          max-height: 200px !important;
+          min-height: 180px;
+        }
+      }
+  </style>
 </head>
 <body style="background-color: #f0f8ff;">
   <!-- Navbar -->
@@ -48,92 +106,465 @@
     </div>
   </div>
 
+  <!-- Seção de Gráficos -->
+  <div class="container mt-5 mb-5">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="text-center mb-4">Análise Gráfica das Respostas</h3>
+        <div class="row" id="graficosContainer">
+          <!-- Os gráficos serão inseridos aqui dinamicamente -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.7.0/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
-    const tabela = document.getElementById('tabelaRegistros');
+    // Variáveis globais para o Firebase
+    let db;
     let registros = [];
 
+    // Função para carregar dados do Firebase
     async function carregarRegistros() {
-      // Troque a URL abaixo pela do seu backend no Render
-      const resp = await fetch('https://backend-escolar.onrender.com/debug');
-      registros = await resp.json();
-      renderizarTabela();
+      try {
+        const querySnapshot = await window.getDocs(window.collection(window.db, "assessoramentos"));
+        registros = [];
+        querySnapshot.forEach((docSnap) => {
+          registros.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        renderizarTabela();
+        atualizarGraficos(); // Atualizar gráficos após carregar dados
+      } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+        document.getElementById('tabelaRegistros').innerHTML = '<tr><td colspan="9" class="text-center">Erro ao carregar dados.</td></tr>';
+      }
     }
 
     function renderizarTabela() {
+      const tabela = document.getElementById('tabelaRegistros');
       tabela.innerHTML = '';
+      
       if (registros.length === 0) {
         tabela.innerHTML = '<tr><td colspan="9" class="text-center">Nenhum dado registrado ainda.</td></tr>';
         return;
       }
+      
       registros.forEach((item, index) => {
         let respostas = Object.entries(item)
           .filter(([chave]) => chave.startsWith('pergunta'))
           .map(([_, valor], i) => `<strong>${i + 1}.</strong> ${valor}`)
           .join('<br>');
+        
+        let equipe = item.equipe || '';
+        if (Array.isArray(equipe)) equipe = equipe.join(', ');
+        
         const linha = document.createElement('tr');
         linha.innerHTML = `
           <td>${index + 1}</td>
-          <td>${item.escola}</td>
-          <td>${item.municipio}</td>
-          <td>${item.data}</td>
-          <td>${item.tecnico}</td>
-          <td>${item.equipe}</td>
+          <td>${item.escola || ''}</td>
+          <td>${item.municipio || ''}</td>
+          <td>${item.data || ''}</td>
+          <td>${item.tecnico || ''}</td>
+          <td>${equipe}</td>
           <td>${respostas}</td>
           <td>${item.observacoes || ''}</td>
           <td>
-            <button class="btn btn-sm btn-danger" onclick="excluirRegistro(${item.id})">Excluir</button>
+            <button class="btn btn-sm btn-danger" onclick="excluirRegistro('${item.id}')">Excluir</button>
           </td>
         `;
         tabela.appendChild(linha);
       });
     }
 
+    // Função para excluir registro
     async function excluirRegistro(id) {
       if (confirm('Deseja realmente excluir este registro?')) {
-        // Troque a URL abaixo pela do seu backend no Render
-        await fetch(`https://backend-escolar.onrender.com/debug/${id}`, { method: 'DELETE' });
-        await carregarRegistros();
+        try {
+          await window.deleteDoc(window.doc(window.db, "assessoramentos", id));
+          alert('Registro excluído com sucesso!');
+          await carregarRegistros();
+        } catch (error) {
+          console.error("Erro ao excluir:", error);
+          alert('Erro ao excluir o registro.');
+        }
       }
     }
 
-    carregarRegistros();
+    // Função para baixar PDF
+    async function baixarPDF() {
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait' });
+        
+        // Página 1: Tabela de dados
+        doc.setFontSize(18);
+        doc.text('Relatório de Assessoramentos', 14, 20);
+        doc.setFontSize(12);
+        doc.text(`Data do relatório: ${new Date().toLocaleDateString('pt-BR')}`, 14, 30);
 
-    function baixarPDF() {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'landscape' });
-      doc.setFontSize(16);
-      doc.text('Relatório de Assessoramentos', 14, 14);
-      const head = [[
-        '#', 'Unidade Escolar', 'Município', 'Data da Visita', 'Técnico Responsável', 'Equipe', 'Respostas', 'Observações']
-      ];
-      const body = registros.map((item, index) => {
-        let respostas = Object.entries(item)
-          .filter(([chave]) => chave.startsWith('pergunta'))
-          .map(([_, valor], i) => `${i + 1}. ${valor}`)
-          .join('\n');
-        return [
-          index + 1,
-          item.escola,
-          item.municipio,
-          item.data,
-          item.tecnico,
-          item.equipe,
-          respostas,
-          item.observacoes || ''
-        ];
-      });
-      doc.autoTable({
-        head: head,
-        body: body,
-        startY: 22,
-        styles: { fontSize: 9 },
-        headStyles: { fillColor: [25, 118, 210] }
-      });
-      doc.save('assessoramentos.pdf');
+        const head = [[
+          '#', 'Unidade Escolar', 'Município', 'Data da Visita',
+          'Técnico Responsável', 'Equipe', 'Respostas', 'Observações'
+        ]];
+
+        const body = [];
+
+        registros.forEach((data, index) => {
+          const respostas = Object.entries(data)
+            .filter(([key]) => key.startsWith('pergunta'))
+            .map(([_, value], i) => `${i + 1}. ${value}`)
+            .join('\n');
+
+          const equipe = Array.isArray(data.equipe) ? data.equipe.join(', ') : data.equipe;
+
+          body.push([
+            index + 1,
+            data.escola || '',
+            data.municipio || '',
+            data.data || '',
+            data.tecnico || '',
+            equipe || '',
+            respostas,
+            data.observacoes || ''
+          ]);
+        });
+
+        doc.autoTable({
+          head: head,
+          body: body,
+          startY: 40,
+          styles: { fontSize: 8 },
+          headStyles: { fillColor: [25, 118, 210] },
+          pageBreak: 'auto'
+        });
+
+        // Página 2: Gráficos
+        doc.addPage();
+        doc.setFontSize(18);
+        doc.text('Análise Gráfica das Respostas', 14, 20);
+        
+        const estatisticas = calcularEstatisticas();
+        let yPosition = 40;
+        let pageCount = 1;
+
+        Object.keys(estatisticas).forEach((pergunta, index) => {
+          const dados = estatisticas[pergunta];
+          const labels = Object.keys(dados);
+          const valores = Object.values(dados);
+          const total = valores.reduce((a, b) => a + b, 0);
+
+          if (total === 0) return;
+
+          // Verificar se precisa de nova página
+          if (yPosition > 250) {
+            doc.addPage();
+            pageCount++;
+            yPosition = 20;
+          }
+
+          // Título da questão
+          doc.setFontSize(14);
+          doc.text(`Questão ${index + 1}`, 14, yPosition);
+          yPosition += 10;
+
+          // Dados da questão
+          doc.setFontSize(10);
+          labels.forEach((label, i) => {
+            const valor = valores[i];
+            const porcentagem = total > 0 ? Math.round((valor / total) * 100) : 0;
+            const texto = `${label}: ${valor} (${porcentagem}%)`;
+            
+            // Quebrar texto longo
+            const maxWidth = 180;
+            if (doc.getTextWidth(texto) > maxWidth) {
+              const palavras = texto.split(' ');
+              let linha = '';
+              palavras.forEach(palavra => {
+                if (doc.getTextWidth(linha + palavra) < maxWidth) {
+                  linha += palavra + ' ';
+                } else {
+                  doc.text(linha.trim(), 14, yPosition);
+                  yPosition += 5;
+                  linha = palavra + ' ';
+                }
+              });
+              if (linha) {
+                doc.text(linha.trim(), 14, yPosition);
+                yPosition += 5;
+              }
+            } else {
+              doc.text(texto, 14, yPosition);
+              yPosition += 5;
+            }
+          });
+
+          yPosition += 15; // Espaço entre questões
+        });
+
+        // Página final: Resumo estatístico
+        doc.addPage();
+        doc.setFontSize(18);
+        doc.text('Resumo Estatístico', 14, 20);
+        
+        doc.setFontSize(12);
+        doc.text(`Total de assessoramentos: ${registros.length}`, 14, 40);
+        
+        // Estatísticas por município
+        const municipios = {};
+        registros.forEach(reg => {
+          const municipio = reg.municipio || 'Não informado';
+          municipios[municipio] = (municipios[municipio] || 0) + 1;
+        });
+
+        doc.text('Assessoramentos por município:', 14, 60);
+        let yPos = 70;
+        Object.entries(municipios).forEach(([municipio, count]) => {
+          doc.text(`${municipio}: ${count}`, 20, yPos);
+          yPos += 8;
+        });
+
+        // Estatísticas por técnico
+        const tecnicos = {};
+        registros.forEach(reg => {
+          const tecnico = reg.tecnico || 'Não informado';
+          tecnicos[tecnico] = (tecnicos[tecnico] || 0) + 1;
+        });
+
+        doc.text('Assessoramentos por técnico:', 14, yPos + 10);
+        yPos += 20;
+        Object.entries(tecnicos).forEach(([tecnico, count]) => {
+          doc.text(`${tecnico}: ${count}`, 20, yPos);
+          yPos += 8;
+        });
+
+        doc.save("assessoramentos_completo.pdf");
+      } catch (error) {
+        console.error("Erro ao gerar PDF:", error);
+        alert('Erro ao gerar o PDF.');
+      }
     }
+
+    // Configuração das opções das perguntas
+    const opcoesPerguntas = {
+      pergunta1: [
+        "Sim, com análise frequente dos dados e ações planejadas.",
+        "Acessam eventualmente, mas sem uso pedagógico contínuo.",
+        "Não acessam regularmente a plataforma."
+      ],
+      pergunta2: [
+        "Sim, são incorporados aos planejamentos e práticas em sala.",
+        "São utilizados pontualmente.",
+        "Ainda não estão sendo utilizados."
+      ],
+      pergunta3: [
+        "Sim, há uso claro dos resultados para orientar intervenções.",
+        "Há apenas referências genéricas aos dados.",
+        "Os dados ainda não foram integrados ao planejamento."
+      ],
+      pergunta4: [
+        "Sim, com encontros sistemáticos e colaborativos.",
+        "De forma esporádica, sem foco constante.",
+        "Não há encontros voltados à análise dos dados."
+      ],
+      pergunta5: [
+        "Sim, aplicam esse conhecimento em sala de aula.",
+        "Conhecem, mas ainda têm dificuldade de aplicação.",
+        "Demonstram desconhecimento ou pouco domínio do tema."
+      ],
+      pergunta6: [
+        "Sim, com ações específicas e metas definidas.",
+        "Está em construção.",
+        "Ainda não foi elaborado."
+      ],
+      pergunta7: [
+        "Sim, com discussão dos resultados e das metas.",
+        "Ocorre de forma pontual.",
+        "Ainda não há devolutivas para os alunos."
+      ],
+      pergunta8: [
+        "Sim, com acompanhamento sistemático.",
+        "Existem metas, mas sem acompanhamento efetivo.",
+        "Não há definição de metas específicas."
+      ],
+      pergunta9: [
+        "Sim, e utilizam como base para planejamento e intervenção.",
+        "Conhecem parcialmente, sem uso sistemático.",
+        "Ainda não conhecem ou não utilizam."
+      ],
+      pergunta10: [
+        "Sim, com boa adesão dos professores.",
+        "Foi realizada de forma pontual, com participação parcial.",
+        "Ainda não houve formação sobre o tema."
+      ],
+      pergunta11: [
+        "Sim, com cronograma definido, acompanhamento sistemático da frequência, monitoramento do engajamento dos alunos e ações pedagógicas alinhadas aos descritores da avaliação.",
+        "Há ações pontuais voltadas às turmas focais, com algum controle de frequência e engajamento, mas sem uma rotina estruturada e contínua.",
+        "Ainda não há uma rotina estabelecida para acompanhamento pedagógico, de frequência ou engajamento específico dessas turmas."
+      ]
+    };
+
+    // Função para calcular estatísticas das respostas
+    function calcularEstatisticas() {
+      const estatisticas = {};
+      
+      // Inicializar contadores para cada pergunta
+      Object.keys(opcoesPerguntas).forEach(pergunta => {
+        estatisticas[pergunta] = {};
+        opcoesPerguntas[pergunta].forEach(opcao => {
+          estatisticas[pergunta][opcao] = 0;
+        });
+      });
+
+      // Contar respostas
+      registros.forEach(registro => {
+        Object.keys(opcoesPerguntas).forEach(pergunta => {
+          const resposta = registro[pergunta];
+          if (resposta && estatisticas[pergunta][resposta] !== undefined) {
+            estatisticas[pergunta][resposta]++;
+          }
+        });
+      });
+
+      return estatisticas;
+    }
+
+    // Função para criar gráficos
+    function criarGraficos() {
+      const estatisticas = calcularEstatisticas();
+      const container = document.getElementById('graficosContainer');
+      container.innerHTML = '';
+
+      Object.keys(estatisticas).forEach((pergunta, index) => {
+        const dados = estatisticas[pergunta];
+        const labels = Object.keys(dados);
+        const valores = Object.values(dados);
+        const total = valores.reduce((a, b) => a + b, 0);
+
+        if (total === 0) return; // Pular se não há dados
+
+        // Criar container para o gráfico
+        const colDiv = document.createElement('div');
+        colDiv.className = 'col-md-6 col-lg-4 mb-4';
+        
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'card h-100 grafico-card';
+        
+        const cardBody = document.createElement('div');
+        cardBody.className = 'card-body';
+        
+        const titulo = document.createElement('h6');
+        titulo.className = 'card-title text-center mb-3';
+        titulo.textContent = `Questão ${index + 1}`;
+        
+        const canvas = document.createElement('canvas');
+        canvas.id = `grafico${index}`;
+        canvas.className = 'grafico-canvas';
+        
+        cardBody.appendChild(titulo);
+        cardBody.appendChild(canvas);
+        cardDiv.appendChild(cardBody);
+        colDiv.appendChild(cardDiv);
+        container.appendChild(colDiv);
+
+        // Criar gráfico
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: labels.map(label => {
+              const porcentagem = total > 0 ? Math.round((dados[label] / total) * 100) : 0;
+              return `${label} (${porcentagem}%)`;
+            }),
+            datasets: [{
+              data: valores,
+              backgroundColor: [
+                '#4CAF50', // Verde
+                '#FF9800', // Laranja
+                '#F44336'  // Vermelho
+              ],
+              borderWidth: 2,
+              borderColor: '#fff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  font: {
+                    size: 10
+                  },
+                  padding: 10
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const label = context.label || '';
+                    const value = context.parsed;
+                    const porcentagem = total > 0 ? Math.round((value / total) * 100) : 0;
+                    return `${label}: ${value} (${porcentagem}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      });
+    }
+
+    // Função para atualizar gráficos quando dados mudarem
+    function atualizarGraficos() {
+      setTimeout(() => {
+        criarGraficos();
+      }, 500); // Pequeno delay para garantir que os dados foram carregados
+    }
+
+    // Tornar funções globais
+    window.excluirRegistro = excluirRegistro;
+    window.baixarPDF = baixarPDF;
+
+
+
+
   </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+  
+    const firebaseConfig = {
+      apiKey: "AZaSyDwTr9t3-iGb-AyASZwLraZEHOqkM-vZdw",
+      authDomain: "sistema-assessoramento.firebaseapp.com",
+      projectId: "sistema-assessoramento",
+      storageBucket: "sistema-assessoramento.appspot.com",
+      messagingSenderId: "957569712558",
+      appId: "1:957569712558:web:8aacc5bf4a87a839c8c83f"
+    };
+  
+    const app = initializeApp(firebaseConfig);
+    // Atribuir db à variável global
+    window.db = getFirestore(app);
+    
+    // Importar funções do Firebase para o escopo global
+    window.getDocs = getDocs;
+    window.collection = collection;
+    window.deleteDoc = deleteDoc;
+    window.doc = doc;
+    
+    // Carregar dados quando a página carregar
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.carregarRegistros) {
+        window.carregarRegistros();
+      }
+    });
+  </script>
+  
 </body>
 </html>
 
